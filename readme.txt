@@ -8,31 +8,25 @@ Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-This plugin allows you to enable / disable the unused resources included by WordPress and third-party themes and plugins.
+Switch off the files and tags WordPress loads that your site doesn't use, and control auto-updates, RSS feeds and widget shortcodes.
 
 == Description ==
 
-= Easily Optimize Your WordPress Website =
+WordPress, themes and plugins load things on every page that many sites never use: the emoji script, the Dashicons icon font, oEmbed files, extra tags in the page head. Each one is a little more for the browser to download.
 
-WordPress Utility and Performance plugin allows you to enable/disable plugins and themes auto-updates and remove unused CSS files, JS files, meta tags, and other unimportant assets that WordPress and third-party plugins includes.
+WP Utility and Performance gives you one settings screen with a switch for each, so you can turn off what your site doesn't need. It adds no CSS or JavaScript of its own to the front of your site.
 
-These assets slow down your WordPress website that ultimately increases bounce rate. 
+= What you can switch on or off =
 
-WPUP not only lets you control these assets but also helps you in reducing bounce rate and speeding up your WordPress website.
-
-= Features of WordPress Utility and Performance =
-
-* Easy to setup
-* User friendly dashboard interface
-* Quick-toggle options
-* <strong>Lightweight</strong> and bloat-free code (No JavaScript on the front-end of your website)
-* Enable/disable unused and unnecessary CSS and JS files (<strong>Dashicons, Emojis, WP Embeds</strong>, etc.)
-* Hide <strong>WordPress Version</strong> from the frontend to improve security
-* Add/Remove <strong>XML-RPC, RSD Link, WLW Manifest and Shortlink</strong> meta tags from the frontend
-* Enable/Disable <strong>RSS feeds</strong>
-* Add/Remove feature image (post thumbnail) to RSS feeds. 
-* Enable/Disable <strong>themes and plugins autoupdate</strong>
-* Enable/Disable <strong>shortcodes in WordPress widgets</strong>
+* The emoji script and WordPress embeds on the front of your site
+* Dashicons for everyone except administrators
+* Version numbers on CSS and JavaScript file links
+* The WordPress version number in your page source
+* XML-RPC, and the RSD link, WLW manifest and shortlink tags in the page head
+* RSS feeds and the feed links in the page head
+* Featured images in RSS feeds
+* Auto-updates for themes and plugins
+* Shortcodes in widgets
 
 = Credits =
 
@@ -58,31 +52,21 @@ If this plugin helps you, a rating on WordPress.org helps others find it.
 
 == Frequently Asked Questions ==
 
-= How WP Utility and Performance plugin optimizes my website ? =
+= How does it make my site faster? =
 
-WP Utility and Performance plugin allows you to disable unused resources that WordPress and third-party themes & plugins include in the frontend of your website. For example, WordPress loads emojis bydefault on every single page on your website.
+By not loading files your site doesn't use. For example, WordPress loads its emoji script on every page by default. If you don't need it, switch it off and that request goes away.
 
-= Does WP Utility and Performance plugin include any CSS or JS file or code in the frontend of my website ? =
+= Does it add any CSS or JavaScript to my site? =
 
-No. We do not include any CSS or JS code or file on the frontend of your website. Instead, we remove the unused ones to improve the speed and performance of your website.
+No. It only removes things. Nothing is added to the front of your site.
 
-= Will WP Utility and Performance plugin affect the functionality of my website ? =
+= Can switching something off break my site? =
 
-Absolutely not. We don't intend to alter or modify the functionality of your existing website.
+Each option turns off one specific feature, and nothing is off until you switch it off. If your theme or a plugin relies on something (for example Dashicons on the front end), leave that option on. If something looks wrong after a change, switch the option back.
 
-= Is WP Utility and Performance plugin secure ?  =
+= Is it safe to use? =
 
-Yes. WP Utility and Performance plugin is 100% secure as we tried to keep the code clean as much as possible and followed all WordPress standards.
-
-== Notes ==
-WP Utility and Performance is the easiest way to optimize your WordPress website by simply enabling/disabling options. 
-
-We've done these simple tricks in all of our websites and wanted to share it with everyone, specially bloggers, beginners, and non-technical users. 
-
-I hope you will find WP Utility and Performance plugin useful to remove unused resources from your WordPress website. 
-
-Thank you
-Mayank Majeji
+The code follows the WordPress coding standards and adds nothing to the front of your site. If you find a problem, please post in the plugin's support forum on WordPress.org.
 
 == Changelog ==
 
