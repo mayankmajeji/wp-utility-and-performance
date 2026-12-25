@@ -3,13 +3,15 @@
 /**
  * Plugin Name: WP Utility and Performance
  * Plugin URI: https://wordpress.org/plugins/wp-utility-and-performance/
- * Version: 1.1.3
+ * Version: 1.1.4
+ * Requires at least: 4.6
+ * Requires PHP: 5.2
  * Author: Mayank Majeji, ThemeMantis
  * Author URI: https://thememantis.com/
  * Description: Allows you to remove unused resources and improve speed and performance of your WordPress website
  * License: GPLv2
  * Text Domain: wp-utility-and-performance
- * Domain Path: languages
+ * Domain Path: /languages
  *
  * WP Utility is distributed under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 2 of the License, or
@@ -25,7 +27,7 @@
  *
  * @package WP Utility & Performance Plugin
  * @author Mayank Majeji,ThemeMantis
- * @version 1.0.0
+ * @version 1.1.4
  */
 if (! defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
@@ -33,7 +35,7 @@ if (! defined('ABSPATH')) {
 
 define('WPUP_PLUGIN_DIR', trailingslashit(plugin_dir_path(__FILE__)));
 define('WPUP_PLUGIN_URI', plugins_url('', __FILE__));
-define('WPUP_PLUGIN_VERSION', '1.0.0');
+define('WPUP_PLUGIN_VERSION', '1.1.4');
 
 /**
  * WP_Utility_And_Performance.
@@ -57,6 +59,9 @@ if (! class_exists('WP_Utility_And_Performance')) {
 		private $plugin_name;
 		private $plugin_display_name;
 		private $db_welcome_dismissed_key;
+		private $settings = array();
+		private $message;
+		private $error_message;
 
 		// Plugin Initialization.
 		public function __construct()
@@ -85,21 +90,21 @@ if (! class_exists('WP_Utility_And_Performance')) {
 		// Register Settings
 		public function wpup_register_settings()
 		{
-			register_setting($this->plugin_name, 'wpup_css_files_version');
-			register_setting($this->plugin_name, 'wpup_js_files_version');
-			register_setting($this->plugin_name, 'wpup_rsd_link');
-			register_setting($this->plugin_name, 'wpup_wp_version_generator_tag');
-			register_setting($this->plugin_name, 'wpup_wlwmanifest_link');
-			register_setting($this->plugin_name, 'wpup_shortlink');
-			register_setting($this->plugin_name, 'wpup_xml_rpc');
-			register_setting($this->plugin_name, 'wpup_plugin_autoupdate');
-			register_setting($this->plugin_name, 'wpup_theme_autoupdate');
-			register_setting($this->plugin_name, 'wpup_dashicons');
-			register_setting($this->plugin_name, 'wpup_wp_embed');
-			register_setting($this->plugin_name, 'wpup_feature_image_to_rss_feed');
-			register_setting($this->plugin_name, 'wpup_rss_feed');
-			register_setting($this->plugin_name, 'wpup_rss_feed_links');
-			register_setting($this->plugin_name, 'wpup_enable_shortcode_widget');
+			register_setting($this->plugin_name, 'wpup_css_files_version', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_js_files_version', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_rsd_link', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_wp_version_generator_tag', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_wlwmanifest_link', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_shortlink', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_xml_rpc', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_plugin_autoupdate', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_theme_autoupdate', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_dashicons', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_wp_embed', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_feature_image_to_rss_feed', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_rss_feed', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_rss_feed_links', 'sanitize_text_field');
+			register_setting($this->plugin_name, 'wpup_enable_shortcode_widget', 'sanitize_text_field');
 		}
 
 		// Show relevant dashboard notices for the plugin.
@@ -214,7 +219,7 @@ if (! class_exists('WP_Utility_And_Performance')) {
 		public function wpup_assets()
 		{
 			// Enqueue admin styles
-			wp_enqueue_style('wp-utility-admin-style', WPUP_PLUGIN_URI . '/assets/css/wpup-admin-style.css', array(), (WPUP_PLUGIN_URI . 'assets/css/wpup-admin-style.css'), false);
+			wp_enqueue_style('wp-utility-admin-style', WPUP_PLUGIN_URI . '/assets/css/wpup-admin-style.css', array(), WPUP_PLUGIN_VERSION);
 		}
 
 		// Disable CSS & JS Version
@@ -338,7 +343,7 @@ if (! class_exists('WP_Utility_And_Performance')) {
 
 			// Shortlink
 			if (get_option('wpup_shortlink')) {
-				add_filter('after_setup_theme', array($this, 'wpup_remove_redundant_shortlink'));
+				$this->wpup_remove_redundant_shortlink();
 			}
 
 			// XML RPC

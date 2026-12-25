@@ -1,3 +1,8 @@
+<?php
+if (! defined('ABSPATH')) {
+	exit; // Exit if accessed directly.
+}
+?>
 <div class="wpup-page-wrapper wrap">
 	<div class="wpup-page-header">
 		<div class="wpup-container wpup-flex-box">

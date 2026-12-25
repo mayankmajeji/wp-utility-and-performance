@@ -1,6 +1,6 @@
 {
 	"name": "wp-utility-and-performance",
-	"version": "1.0.0",
+	"version": "1.1.4",
 	"description": "WordPress Utility and Performance plugin allows you to enable/disable plugins and themes auto-updates and remove unused CSS files, JS files, meta tags, and other unimportant assets that WordPress and third-party plugins includes.",
 	"license": "GPL-2.0-or-later",
 	"private": true,

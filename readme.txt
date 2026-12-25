@@ -1,10 +1,10 @@
 === WP Utility and Performance ===
 Contributors: mayankmajeji, ThemeMantis
 Tags: performance, optimize, security, utility, pagespeed
-Requires at least: 4.0
-Tested up to: 6.5
+Requires at least: 4.6
+Tested up to: 7.2
 Requires PHP: 5.2
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,3 +90,9 @@ The code follows the WordPress coding standards and adds nothing to the front of
 = 1.1.3 =
 * Updated Sidebar content
 * Updated Styles
+
+= 1.1.4 =
+* Fixed: "Remove Shortlink" now removes the shortlink tag and header. Before, the setting had no effect.
+* Fixed: PHP deprecation notices on the settings page with PHP 8.2 and higher.
+* Requires WordPress 4.6 or higher.
+* Tested up to WordPress 7.2.

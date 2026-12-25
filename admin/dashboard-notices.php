@@ -3,6 +3,9 @@
 /**
  * Notices template
  */
+if (! defined('ABSPATH')) {
+	exit; // Exit if accessed directly.
+}
 ?>
 <div class="notice notice-success is-dismissible <?php echo esc_attr($this->plugin_name); ?>-notice-welcome">
 	<p>
